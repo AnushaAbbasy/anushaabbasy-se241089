@@ -5,6 +5,7 @@ LABEL author="Anusha Abbasy"
 WORKDIR /app
 
 COPY package.json ./
+
 RUN npm install --omit=dev
 
 COPY app.js ./

@@ -1,36 +1,21 @@
-name: CI
+
+name: CI/CD Assignment
 
 on:
   push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Get repository code
-      - name: Checkout Code
+      - name: Step 1 - Checkout Code
         uses: actions/checkout@v4
 
-      # Step 2: Set up Docker Buildx
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+      - name: Step 2 - Display Student Name
+        run: echo "Student Name: Anusha Abbasy"
 
-      # Step 3: Login to Docker Hub
-      - name: Login to Docker Hub
-        if: github.event_name == 'push'
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
-
-      # Step 4: Build and Push Docker Image
-      - name: Build and Push Docker Image
-        uses: docker/build-push-action@v5
-        with:
-          context: .
-          push: ${{ github.event_name == 'push' }}
-          tags: ${{ secrets.DOCKER_USERNAME }}/anushaabbasy-sse241089:latest
+      - name: Step 3 - Verify Pipeline
+        run: echo "GitHub Actions pipeline is working!"
